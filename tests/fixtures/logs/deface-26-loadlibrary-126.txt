@@ -1,0 +1,2 @@
+# Recorded from https://github.com/ORB-HD/deface/issues/26 (2022-06-08).
+2022-06-09 00:23:37.7344718 [E:onnxruntime:Default, provider_bridge_ort.cc:1022 onnxruntime::ProviderLibrary::Get] LoadLibrary failed with error 126 "" when trying to load "d:\program files\python\python39\lib\site-packages\onnxruntime\capi\onnxruntime_providers_cuda.dll"

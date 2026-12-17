@@ -1,0 +1,45 @@
+### 1. the CPU wheel on Python 3.10
+
+$ python -m pip install onnxruntime
+[exit status 0]
+
+$ ortdoctor
+Python      /usr/local/bin/python3.10 (3.10.22, Linux aarch64, in a container)
+Installed   onnxruntime 1.23.2
+On disk     /usr/local/lib/python3.10/site-packages/onnxruntime
+Providers   AzureExecutionProvider, CPUExecutionProvider
+Model       a one-node test model (y = x + x)
+Session     asked for CUDAExecutionProvider, got CPUExecutionProvider
+            said: Specified provider 'CUDAExecutionProvider' is not in available
+            provider names.Available providers: 'AzureExecutionProvider,
+            CPUExecutionProvider'
+Driver      nvidia-smi not found
+
+Problem: This ONNX Runtime build has no CUDA provider
+  Installed: onnxruntime 1.23.2. It has no CUDA provider.
+  Providers in this build: AzureExecutionProvider, CPUExecutionProvider.
+  Asking for CUDAExecutionProvider on such a build gives a warning at most, and the
+  session is created on the CPU.
+  nvidia-smi was not found here either. The GPU wheel also needs an NVIDIA driver that
+  this process can see (in Docker: docker run --gpus all).
+  PyPI has no onnxruntime-gpu wheel for Python 3.10 on Linux aarch64. On Linux aarch64
+  its wheels are for Python 3.11 to 3.14 (releases 1.29 to 1.32). A newer Python is
+  needed. So there is no GPU wheel to put in its place here.
+  Keep the installed wheel until that changes. Uninstalling it would leave this
+  environment without ONNX Runtime.
+
+Result: CUDAExecutionProvider is NOT in use (CPUExecutionProvider).
+[exit status 1]
+
+### 2. pip finds no GPU wheel here either, and the CPU wheel is still in place
+
+$ python -m pip install onnxruntime-gpu
+ERROR: Could not find a version that satisfies the requirement onnxruntime-gpu (from versions: none)
+ERROR: No matching distribution found for onnxruntime-gpu
+[exit status 1]
+
+$ python -c "import onnxruntime; print(onnxruntime.__version__)" 2>/dev/null
+1.23.2
+[exit status 0]
+
+### done

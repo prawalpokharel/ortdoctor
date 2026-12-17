@@ -1,0 +1,2 @@
+# Recorded from https://github.com/roflcoopter/viseron/pull/1451 (2026-08-18).
+Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 13.*.

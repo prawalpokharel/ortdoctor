@@ -1,0 +1,2 @@
+# Recorded from https://github.com/mattyamonaca/layerdivider/issues/50 (2024-03-14).
+UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'

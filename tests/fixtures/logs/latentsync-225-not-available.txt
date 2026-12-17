@@ -1,0 +1,2 @@
+# Recorded from https://github.com/bytedance/LatentSync/issues/225 (2025-04-17).
+/workspace/lipsync_backend_ad/lipsync-venv/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:118: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
